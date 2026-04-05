@@ -1,0 +1,98 @@
+{
+    "folders": [
+        {
+            "path": "."
+        }
+    ],
+    "settings": {
+        "python.defaultInterpreterPath": "python",
+        "python.linting.enabled": true,
+        "python.linting.pylintEnabled": true,
+        "python.formatting.provider": "black",
+        "files.associations": {
+            "*.py": "python"
+        },
+        "python.terminal.activateEnvironment": true,
+        "workbench.colorTheme": "Default Dark+",
+        "editor.fontSize": 14,
+        "editor.wordWrap": "on",
+        "python.analysis.typeCheckingMode": "basic"
+    },
+    "extensions": {
+        "recommendations": [
+            "ms-python.python",
+            "ms-python.vscode-pylance",
+            "ms-toolsai.jupyter",
+            "formulahendry.code-runner",
+            "ms-vscode.live-server"
+        ]
+    },
+    "launch": {
+        "version": "0.2.0",
+        "configurations": [
+            {
+                "name": "Run Main Analysis",
+                "type": "python",
+                "request": "launch",
+                "program": "${workspaceFolder}/main_analysis.py",
+                "console": "integratedTerminal",
+                "cwd": "${workspaceFolder}"
+            },
+            {
+                "name": "Run Interactive Simulator",
+                "type": "python",
+                "request": "launch",
+                "program": "${workspaceFolder}/aircraft_hydraulic_simulator.py",
+                "console": "integratedTerminal",
+                "cwd": "${workspaceFolder}"
+            }
+        ]
+    },
+    "tasks": {
+        "version": "2.0.0",
+        "tasks": [
+            {
+                "label": "Install Dependencies",
+                "type": "shell",
+                "command": "pip",
+                "args": ["install", "numpy", "pandas", "matplotlib", "seaborn", "scipy", "plotly"],
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                }
+            },
+            {
+                "label": "Run Full Analysis",
+                "type": "shell",
+                "command": "python",
+                "args": ["main_analysis.py"],
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                }
+            },
+            {
+                "label": "Open Interactive Simulator",
+                "type": "shell",
+                "command": "python",
+                "args": ["-m", "http.server", "8080"],
+                "group": "build",
+                "presentation": {
+                    "echo": true,
+                    "reveal": "always",
+                    "focus": false,
+                    "panel": "shared"
+                },
+                "options": {
+                    "cwd": "${workspaceFolder}"
+                }
+            }
+        ]
+    }
+}
